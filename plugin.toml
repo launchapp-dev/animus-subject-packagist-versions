@@ -1,0 +1,49 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-packagist-versions"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Packagist package versions subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-packagist-versions"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "packagist.version/list",
+  "packagist.version/get",
+  "packagist.version/schema",
+  "health/check",
+]
+subject_kinds = ["packagist.version"]
+
+[[env]]
+key = "PACKAGIST_PACKAGE"
+description = "Composer package name, shaped as vendor/package."
+required = true
+
+[[env]]
+key = "PACKAGIST_API_URL"
+description = "Optional Packagist API base URL. Defaults to https://packagist.org."
+required = false
+
+[[env]]
+key = "PACKAGIST_VERSION"
+description = "Optional local package version filter."
+required = false
+
+[[env]]
+key = "PACKAGIST_TYPE"
+description = "Optional local Composer package type filter."
+required = false
+
+[[env]]
+key = "PACKAGIST_QUERY"
+description = "Optional local text query applied to list calls."
+required = false
